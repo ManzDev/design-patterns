@@ -1,5 +1,4 @@
-import sheet from './css/styles.css' with { type: 'css' };
-document.adoptedStyleSheets = [sheet];
+import './components/CardItem.js';
 
 import progData from './data/patterns.prog.json' with { type: 'json' };
 import uiData from './data/patterns.ui.json' with { type: 'json' };
@@ -15,3 +14,5 @@ renderTabs(sections);
 renderSections(sections);
 registerEvents();
 switchTab('prog');
+
+document.documentElement.style.visibility = '';

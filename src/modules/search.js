@@ -10,8 +10,18 @@ export function filterBySearch(input) {
   const q = input.value.toLowerCase().trim();
   const section = input.dataset.section;
 
-  document.querySelectorAll(`#${section}-grid .card`).forEach(card => {
-    const matches = !q || card.textContent.toLowerCase().includes(q);
-    card.classList.toggle('hidden', !matches);
-  });
+  const doFilter = () => {
+    document.querySelectorAll(`#${section}-grid card-item`).forEach(card => {
+      const text = card.shadowRoot.textContent.toLowerCase();
+      const matches = !q || text.includes(q);
+      card.toggleAttribute('hidden', !matches);
+    });
+  };
+
+  if (!document.startViewTransition) {
+    doFilter();
+    return;
+  }
+
+  document.startViewTransition(doFilter);
 }

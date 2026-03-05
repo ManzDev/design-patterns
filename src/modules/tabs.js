@@ -10,6 +10,15 @@ const tabState = (() => {
 })();
 
 export function switchTab(type) {
+  if (!document.startViewTransition) {
+    doSwitchTab(type);
+    return;
+  }
+
+  document.startViewTransition(() => doSwitchTab(type));
+}
+
+function doSwitchTab(type) {
   tabState.set(type);
 
   document.querySelectorAll('.tab').forEach(t => {

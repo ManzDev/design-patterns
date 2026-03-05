@@ -15,8 +15,17 @@ export function filterByCategory(btn) {
 
   btn.classList.add('active');
 
-  document.querySelectorAll(`#${section}-grid .card`).forEach(card => {
-    const hidden = cat !== 'all' && card.dataset.cat !== cat;
-    card.classList.toggle('hidden', hidden);
-  });
+  const doFilter = () => {
+    document.querySelectorAll(`#${section}-grid card-item`).forEach(card => {
+      const hidden = cat !== 'all' && card.dataset.cat !== cat;
+      card.toggleAttribute('hidden', hidden);
+    });
+  };
+
+  if (!document.startViewTransition) {
+    doFilter();
+    return;
+  }
+
+  document.startViewTransition(doFilter);
 }

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:where(*, *::before, *::after) { box-sizing: border-box; margin: 0; }
 
 :root {
   --bg:       #0a0a0f;
@@ -211,53 +211,7 @@ main {
   gap: 2px;
 }
 
-/* ── CARD ────────────────────────────────────────── */
-.card {
-  background: var(--surface);
-  padding: 32px;
-  position: relative;
-  overflow: hidden;
-  cursor: default;
-  transition: background 0.2s;
-  animation: fadeUp 0.4s ease both;
-}
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px;
-  height: 0;
-  transition: height 0.3s ease;
-}
-
-.card:hover { background: var(--surface2); }
-.card:hover::before { height: 100%; }
-
-.card.prog::before { background: var(--prog); }
-.card.ui::before   { background: var(--ui);   }
-
-.card.hidden { display: none; }
-
-.card-number {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 0.2em;
-  margin-bottom: 12px;
-}
-
-.card-category {
-  display: inline-block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 2px;
-  margin-bottom: 16px;
-}
-
+/* ── CARD CATEGORIES ──────────────────────────────── */
 .cat-creacional      { background: rgba(200,245,66,0.10); color: var(--prog); }
 .cat-estructural     { background: rgba(123,94,167,0.15);  color: #b09fd4; }
 .cat-comportamiento  { background: rgba(100,149,237,0.12); color: #8ab4f8; }
@@ -265,41 +219,6 @@ main {
 .cat-contenido       { background: rgba(255,200,50,0.10);  color: #ffd76e; }
 .cat-formularios     { background: rgba(80,200,140,0.10);  color: #7ecba1; }
 .cat-retroalimentacion { background: rgba(255,100,130,0.10); color: #ff8fa8; }
-
-.card-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-
-.card-problem {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 16px;
-  padding: 10px 14px;
-  background: rgba(255,255,255,0.02);
-  border-left: 2px solid var(--border);
-  line-height: 1.5;
-}
-
-.card-problem strong {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-  color: var(--muted);
-  opacity: 0.7;
-}
-
-.card-desc {
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(232,232,240,0.75);
-}
 
 /* ── SEARCH ──────────────────────────────────────── */
 .search-wrap {
@@ -359,8 +278,20 @@ footer p {
   .patterns-grid { grid-template-columns: 1fr; }
 }
 
-/* ── ANIMATION ───────────────────────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ── VIEW TRANSITIONS ─────────────────────────────── */
+@keyframes fade-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade-out { to { opacity: 0; transform: translateY(-10px); } }
+
+::view-transition-old(card),
+::view-transition-new(card) {
+  animation-duration: 0.25s;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(card) {
+  animation-name: fade-out;
+}
+
+::view-transition-new(card) {
+  animation-name: fade-in;
 }

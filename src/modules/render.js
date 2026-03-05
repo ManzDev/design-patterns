@@ -1,22 +1,20 @@
 // modules/render.js
 // Responsabilidad: construir y volcar HTML al DOM a partir de los datos.
 
-const numStr = n => String(n).padStart(2, '0');
-
-/** Genera el HTML de una tarjeta individual. */
+/** Genera el HTML de una tarjeta individual usando el webcomponent. */
 export function buildCard(item, type, index) {
   const delay = ((index % 12) + 1) * 0.05;
-  const catLabel = item.cat.charAt(0).toUpperCase() + item.cat.slice(1);
   return /* html */`
-    <div class="card ${type}" data-cat="${item.cat}" style="animation-delay:${delay}s">
-      <div class="card-number">${numStr(item.id)}</div>
-      <span class="card-category cat-${item.cat}">${catLabel}</span>
-      <div class="card-name">${item.name}</div>
-      <div class="card-problem">
-        <strong>Problema que resuelve</strong>${item.problem}
-      </div>
-      <p class="card-desc">${item.desc}</p>
-    </div>`;
+    <card-item
+      id="${item.id}"
+      name="${item.name}"
+      category="${item.cat}"
+      problem="${item.problem}"
+      description="${item.desc}"
+      type="${type}"
+      data-cat="${item.cat}"
+      style="animation-delay:${delay}s; view-transition-name: card"
+    ></card-item>`;
 }
 
 /** Genera el HTML completo de una sección (cabecera + grid de tarjetas). */

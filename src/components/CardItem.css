@@ -1,0 +1,100 @@
+:host {
+  display: block;
+  background: var(--surface, #111118);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: background 0.2s;
+  animation: fadeUp 0.4s ease both;
+}
+
+:host(:hover) {
+  background: var(--surface2, #16161f);
+}
+
+:host::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 0;
+  transition: height 0.3s ease;
+  background: var(--card-accent, #c8f542);
+}
+
+:host(:hover)::before {
+  height: 100%;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted, #6a6a88);
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.card-category {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+h1.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: var(--card-accent, var(--prog, #c8f542));
+}
+
+.card-problem {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted, #6a6a88);
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.02);
+  border-left: 2px solid var(--border, #222230);
+  line-height: 1.5;
+}
+
+.card-problem strong {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--muted, #6a6a88);
+  opacity: 0.7;
+}
+
+.card-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(232,232,240,0.75);
+}
+
+.cat-creacional      { background: rgba(200,245,66,0.10); color: var(--prog, #c8f542); }
+.cat-estructural     { background: rgba(123,94,167,0.15);  color: #b09fd4; }
+.cat-comportamiento  { background: rgba(100,149,237,0.12); color: #8ab4f8; }
+.cat-navegacion      { background: rgba(255,107,53,0.12);  color: var(--ui, #ff6b35); }
+.cat-contenido       { background: rgba(255,200,50,0.10);  color: #ffd76e; }
+.cat-formularios     { background: rgba(80,200,140,0.10);  color: #7ecba1; }
+.cat-retroalimentacion { background: rgba(255,100,130,0.10); color: #ff8fa8; }
