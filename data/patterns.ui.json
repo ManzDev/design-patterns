@@ -1,0 +1,140 @@
+{
+  "label": "// ui patterns",
+  "title": "Patrones de UI / Web Design",
+  "accentClass": "ui",
+  "filters": [
+    { "value": "all",               "label": "Todos" },
+    { "value": "navegacion",        "label": "Navegación" },
+    { "value": "contenido",         "label": "Contenido" },
+    { "value": "formularios",       "label": "Formularios" },
+    { "value": "retroalimentacion", "label": "Retroalimentación" }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "cat": "navegacion",
+      "name": "Breadcrumbs",
+      "problem": "El usuario no sabe dónde se encuentra dentro de una jerarquía profunda de páginas o categorías.",
+      "desc": "Muestra la ruta de navegación desde la página principal hasta la ubicación actual como una cadena de enlaces. Permite al usuario orientarse y regresar a niveles anteriores fácilmente sin usar el botón \"atrás\"."
+    },
+    {
+      "id": 2,
+      "cat": "navegacion",
+      "name": "Hamburger Menu",
+      "problem": "El espacio en pantallas pequeñas es insuficiente para mostrar todos los elementos de navegación simultáneamente.",
+      "desc": "Colapsa el menú de navegación detrás de un ícono de tres líneas horizontales (☰) que, al pulsarse, despliega las opciones. Libera espacio en móviles al ocultar la navegación hasta que se necesite."
+    },
+    {
+      "id": 3,
+      "cat": "navegacion",
+      "name": "Tab Bar",
+      "problem": "Hay múltiples secciones de contenido relacionado que el usuario necesita alternar sin perder contexto ni recargar la página.",
+      "desc": "Agrupa contenido en pestañas visibles de forma simultánea, permitiendo cambiar entre vistas con un clic. Ideal para paneles de configuración, perfiles de usuario o secciones de producto."
+    },
+    {
+      "id": 4,
+      "cat": "navegacion",
+      "name": "Sticky Navigation",
+      "problem": "En páginas largas, el usuario pierde acceso al menú al desplazarse hacia abajo, interrumpiendo el flujo de navegación.",
+      "desc": "La barra de navegación permanece fija en la parte superior de la pantalla mientras el usuario hace scroll. Garantiza acceso continuo a la navegación principal en páginas con mucho contenido."
+    },
+    {
+      "id": 5,
+      "cat": "navegacion",
+      "name": "Pagination vs. Infinite Scroll",
+      "problem": "Mostrar grandes listas de contenido sin sobrecargar la interfaz ni degradar el rendimiento.",
+      "desc": "Paginación divide el contenido en páginas numeradas con control explícito del usuario. Infinite scroll carga contenido automáticamente al llegar al final. Cada uno es óptimo según el tipo de contenido y contexto de uso."
+    },
+    {
+      "id": 6,
+      "cat": "contenido",
+      "name": "Card Pattern",
+      "problem": "Necesitas presentar múltiples elementos de información de forma escaneable, ordenada y visualmente consistente.",
+      "desc": "Agrupa información relacionada (imagen, título, descripción, acción) en contenedores rectangulares uniformes. Facilita la comparación entre elementos y se adapta a distintos tamaños de pantalla mediante rejillas responsivas."
+    },
+    {
+      "id": 7,
+      "cat": "contenido",
+      "name": "Accordion",
+      "problem": "Hay demasiado contenido para mostrarlo todo a la vez y sólo una parte es relevante para cada usuario.",
+      "desc": "Organiza el contenido en secciones colapsables que el usuario expande individualmente. Reduce el desplazamiento y el ruido visual, dejando que el usuario descubra el detalle que le interesa bajo demanda. Común en FAQs y configuraciones."
+    },
+    {
+      "id": 8,
+      "cat": "contenido",
+      "name": "Carousel / Slider",
+      "problem": "Hay múltiples elementos de contenido importante que no caben simultáneamente en el espacio horizontal disponible.",
+      "desc": "Permite navegar horizontalmente entre elementos dentro de un contenedor de ancho fijo. Útil para galerías de imágenes, testimonios o destacados. Requiere indicadores visuales claros de posición y controles accesibles."
+    },
+    {
+      "id": 9,
+      "cat": "contenido",
+      "name": "Progressive Disclosure",
+      "problem": "Mostrar toda la información disponible abruma al usuario novato y dificulta encontrar lo esencial.",
+      "desc": "Presenta inicialmente sólo la información esencial y revela detalles adicionales progresivamente según la interacción del usuario. Reduce la carga cognitiva inicial y guía al usuario a través de flujos complejos."
+    },
+    {
+      "id": 10,
+      "cat": "contenido",
+      "name": "Empty State",
+      "problem": "Una sección sin datos o resultados queda en blanco, dejando al usuario confundido sobre qué hacer a continuación.",
+      "desc": "Diseña intencionalmente el estado vacío con ilustraciones, mensajes explicativos y acciones sugeridas. Convierte una pantalla potencialmente frustrante en una oportunidad para guiar e incentivar al usuario."
+    },
+    {
+      "id": 11,
+      "cat": "contenido",
+      "name": "Skeleton Screen",
+      "problem": "Las pantallas en blanco durante la carga generan ansiedad y la percepción de que el sistema está roto o es lento.",
+      "desc": "Muestra marcadores de posición con la forma aproximada del contenido real mientras se carga. Reduce la percepción del tiempo de espera al dar al usuario una vista previa de la estructura que aparecerá."
+    },
+    {
+      "id": 12,
+      "cat": "formularios",
+      "name": "Inline Validation",
+      "problem": "El usuario completa formularios largos sólo para descubrir errores al enviarlos, frustrándose al tener que regresar a corregir campos.",
+      "desc": "Valida cada campo en tiempo real conforme el usuario lo completa, mostrando mensajes de error o confirmación inmediatos. Reduce errores de envío y mejora la tasa de completitud de formularios."
+    },
+    {
+      "id": 13,
+      "cat": "formularios",
+      "name": "Wizard / Multi-step Form",
+      "problem": "Un formulario con muchos campos en una sola pantalla resulta intimidante y reduce las tasas de completitud.",
+      "desc": "Divide un proceso complejo en pasos secuenciales con indicadores de progreso. Cada paso recopila sólo la información necesaria en ese momento, haciendo la tarea más manejable y transparente para el usuario."
+    },
+    {
+      "id": 14,
+      "cat": "formularios",
+      "name": "Autocomplete / Typeahead",
+      "problem": "Escribir términos de búsqueda o datos específicos es lento, propenso a errores ortográficos y frustrante cuando las opciones son limitadas.",
+      "desc": "Muestra sugerencias dinámicas mientras el usuario escribe, basadas en las opciones disponibles o búsquedas previas. Acelera la entrada de datos, reduce errores y guía hacia resultados válidos."
+    },
+    {
+      "id": 15,
+      "cat": "retroalimentacion",
+      "name": "Toast / Snackbar",
+      "problem": "El sistema necesita confirmar que una acción fue completada sin interrumpir el flujo de trabajo del usuario con un diálogo bloqueante.",
+      "desc": "Muestra notificaciones breves y temporales que aparecen en el borde de la pantalla, informan al usuario y desaparecen automáticamente. No requiere interacción y no interrumpe la tarea en curso."
+    },
+    {
+      "id": 16,
+      "cat": "retroalimentacion",
+      "name": "Modal / Dialog",
+      "problem": "Una acción crítica requiere confirmación explícita del usuario, o se necesita mostrar información secundaria sin perder el contexto actual.",
+      "desc": "Una capa que aparece sobre el contenido principal bloqueando la interacción con el resto de la página hasta que el usuario responde. Usado para confirmaciones destructivas, formularios rápidos o detalles adicionales."
+    },
+    {
+      "id": 17,
+      "cat": "retroalimentacion",
+      "name": "Progress Indicator",
+      "problem": "El usuario no sabe si el sistema está trabajando, si la operación tardará mucho, o si algo ha fallado durante procesos largos.",
+      "desc": "Comunica visualmente el estado y avance de una operación mediante barras de progreso, spinners, porcentajes o pasos completados. Gestiona las expectativas del usuario y reduce la ansiedad durante esperas."
+    },
+    {
+      "id": 18,
+      "cat": "retroalimentacion",
+      "name": "Tooltip",
+      "problem": "Iconos o controles no son suficientemente claros por sí solos, pero añadir etiquetas permanentes recargaría la interfaz.",
+      "desc": "Muestra texto descriptivo breve cuando el usuario mantiene el cursor sobre un elemento. Proporciona contexto adicional bajo demanda sin ocupar espacio permanente en la interfaz. Requiere soporte para dispositivos táctiles como alternativa."
+    }
+  ]
+}

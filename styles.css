@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0a0a0f;
+  --surface:  #111118;
+  --surface2: #16161f;
+  --border:   #222230;
+  --accent1:  #c8f542;
+  --accent2:  #ff6b35;
+  --accent3:  #7b5ea7;
+  --text:     #e8e8f0;
+  --muted:    #6a6a88;
+  --prog:     #c8f542;
+  --ui:       #ff6b35;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,245,66,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,245,66,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── HEADER ─────────────────────────────────────── */
+header {
+  position: relative;
+  z-index: 10;
+  padding: 80px 60px 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 700px;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent1);
+}
+
+.header-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.meta-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.meta-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ── TABS ────────────────────────────────────────── */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  padding: 0 60px;
+}
+
+.tab {
+  padding: 18px 30px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--muted);
+  transition: color 0.2s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); }
+.tab.active.prog { border-bottom-color: var(--prog); color: var(--prog); }
+.tab.active.ui   { border-bottom-color: var(--ui);   color: var(--ui);   }
+
+.tab .count {
+  display: inline-block;
+  margin-left: 8px;
+  background: var(--surface2);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 10px;
+}
+
+/* ── MAIN ────────────────────────────────────────── */
+main {
+  position: relative;
+  z-index: 10;
+  padding: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── SECTION HEADER ──────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+
+.section-title span {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.section-title span.prog-label { color: var(--prog); }
+.section-title span.ui-label   { color: var(--ui);   }
+
+/* ── FILTERS ─────────────────────────────────────── */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--surface2);
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* ── GRID ────────────────────────────────────────── */
+.patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 2px;
+}
+
+/* ── CARD ────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: background 0.2s;
+  animation: fadeUp 0.4s ease both;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 0;
+  transition: height 0.3s ease;
+}
+
+.card:hover { background: var(--surface2); }
+.card:hover::before { height: 100%; }
+
+.card.prog::before { background: var(--prog); }
+.card.ui::before   { background: var(--ui);   }
+
+.card.hidden { display: none; }
+
+.card-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+.card-category {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+
+.cat-creacional      { background: rgba(200,245,66,0.10); color: var(--prog); }
+.cat-estructural     { background: rgba(123,94,167,0.15);  color: #b09fd4; }
+.cat-comportamiento  { background: rgba(100,149,237,0.12); color: #8ab4f8; }
+.cat-navegacion      { background: rgba(255,107,53,0.12);  color: var(--ui); }
+.cat-contenido       { background: rgba(255,200,50,0.10);  color: #ffd76e; }
+.cat-formularios     { background: rgba(80,200,140,0.10);  color: #7ecba1; }
+.cat-retroalimentacion { background: rgba(255,100,130,0.10); color: #ff8fa8; }
+
+.card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.card-problem {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.02);
+  border-left: 2px solid var(--border);
+  line-height: 1.5;
+}
+
+.card-problem strong {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.card-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(232,232,240,0.75);
+}
+
+/* ── SEARCH ──────────────────────────────────────── */
+.search-wrap {
+  position: relative;
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+
+.search-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  padding: 12px 16px 12px 40px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-wrap input:focus { border-color: var(--muted); }
+.search-wrap input::placeholder { color: var(--muted); }
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ── FOOTER ──────────────────────────────────────── */
+footer {
+  position: relative;
+  z-index: 10;
+  padding: 40px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+footer p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 768px) {
+  header, main, footer { padding: 40px 24px; }
+  .tabs { padding: 0 24px; overflow-x: auto; }
+  .patterns-grid { grid-template-columns: 1fr; }
+}
+
+/* ── ANIMATION ───────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

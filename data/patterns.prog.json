@@ -1,0 +1,174 @@
+{
+  "label": "// design patterns",
+  "title": "Patrones de Programación",
+  "accentClass": "prog",
+  "filters": [
+    { "value": "all",            "label": "Todos" },
+    { "value": "creacional",     "label": "Creacionales" },
+    { "value": "estructural",    "label": "Estructurales" },
+    { "value": "comportamiento", "label": "Comportamiento" }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "cat": "creacional",
+      "name": "Singleton",
+      "problem": "Necesitas garantizar que una clase tenga una única instancia global accesible desde cualquier punto.",
+      "desc": "Restringe la instanciación de una clase a un único objeto, proporcionando un punto de acceso global a esa instancia. Útil para recursos compartidos como conexiones de base de datos, logs o configuraciones."
+    },
+    {
+      "id": 2,
+      "cat": "creacional",
+      "name": "Factory Method",
+      "problem": "No sabes de antemano qué tipo concreto de objeto necesitas crear, o quieres que las subclases decidan qué instanciar.",
+      "desc": "Define una interfaz para crear un objeto, pero delega a las subclases la decisión de qué clase instanciar. Desacopla el código de creación del código de uso."
+    },
+    {
+      "id": 3,
+      "cat": "creacional",
+      "name": "Abstract Factory",
+      "problem": "Necesitas crear familias de objetos relacionados sin especificar sus clases concretas, asegurando compatibilidad entre ellos.",
+      "desc": "Proporciona una interfaz para crear familias de objetos relacionados o dependientes. Por ejemplo, botones y checkboxes para Windows vs. Mac sin mezclar componentes de distintos sistemas."
+    },
+    {
+      "id": 4,
+      "cat": "creacional",
+      "name": "Builder",
+      "problem": "Construir objetos complejos paso a paso es difícil, especialmente cuando existen muchas configuraciones posibles.",
+      "desc": "Separa la construcción de un objeto complejo de su representación, permitiendo crear distintas representaciones con el mismo proceso. Ideal para objetos con muchos parámetros opcionales."
+    },
+    {
+      "id": 5,
+      "cat": "creacional",
+      "name": "Prototype",
+      "problem": "Crear objetos idénticos o similares es costoso, o la clase concreta del objeto a copiar es desconocida en tiempo de compilación.",
+      "desc": "Permite clonar objetos existentes sin que el código dependa de sus clases concretas. El objeto clonado asume la responsabilidad de copiarse a sí mismo."
+    },
+    {
+      "id": 6,
+      "cat": "estructural",
+      "name": "Adapter",
+      "problem": "Dos interfaces incompatibles necesitan colaborar, pero no puedes modificar ninguna de ellas.",
+      "desc": "Actúa como intermediario que convierte la interfaz de una clase en otra que el cliente espera. Permite que clases con interfaces incompatibles trabajen juntas, como un adaptador de corriente eléctrica."
+    },
+    {
+      "id": 7,
+      "cat": "estructural",
+      "name": "Decorator",
+      "problem": "Quieres añadir comportamientos a objetos individuales sin modificar su clase ni afectar a otros objetos.",
+      "desc": "Envuelve un objeto dentro de otro objeto decorador para agregar funcionalidades dinámicamente. Alternativa flexible a la herencia para extender funcionalidades, apilando capas como una cebolla."
+    },
+    {
+      "id": 8,
+      "cat": "estructural",
+      "name": "Facade",
+      "problem": "Un subsistema complejo tiene muchas clases y dependencias que hacen difícil su uso desde el exterior.",
+      "desc": "Proporciona una interfaz simplificada a un conjunto complejo de clases, librerías o frameworks. Oculta la complejidad interna y expone sólo lo necesario al cliente."
+    },
+    {
+      "id": 9,
+      "cat": "estructural",
+      "name": "Composite",
+      "problem": "Necesitas tratar objetos individuales y composiciones de objetos de manera uniforme, como estructuras de árbol.",
+      "desc": "Organiza objetos en estructuras de árbol para representar jerarquías parte-todo. Los clientes pueden tratar objetos simples y compuestos de la misma manera. Ejemplo clásico: sistemas de archivos."
+    },
+    {
+      "id": 10,
+      "cat": "estructural",
+      "name": "Proxy",
+      "problem": "Necesitas controlar el acceso a un objeto, añadir funcionalidad sin modificarlo, o retrasar su creación costosa.",
+      "desc": "Proporciona un sustituto o marcador de posición de otro objeto para controlar su acceso. Útil para lazy loading, control de acceso, logging, caché o conexiones remotas."
+    },
+    {
+      "id": 11,
+      "cat": "estructural",
+      "name": "Bridge",
+      "problem": "Una clase crece exponencialmente al combinar múltiples dimensiones de variabilidad mediante herencia.",
+      "desc": "Desacopla una abstracción de su implementación para que ambas puedan variar independientemente. Divide una jerarquía grande en dos jerarquías separadas: abstracción e implementación."
+    },
+    {
+      "id": 12,
+      "cat": "estructural",
+      "name": "Flyweight",
+      "problem": "El sistema necesita manejar un gran número de objetos similares que consumen demasiada memoria.",
+      "desc": "Comparte partes comunes del estado entre múltiples objetos para reducir el uso de memoria. Separa el estado intrínseco (compartido) del extrínseco (único por objeto). Ideal para juegos o editores de texto."
+    },
+    {
+      "id": 13,
+      "cat": "comportamiento",
+      "name": "Observer",
+      "problem": "Varios objetos necesitan reaccionar automáticamente cuando el estado de otro objeto cambia, sin acoplarlos directamente.",
+      "desc": "Define una dependencia uno-a-muchos entre objetos: cuando uno cambia de estado, notifica automáticamente a todos sus dependientes. Fundamento de la programación reactiva y los sistemas de eventos."
+    },
+    {
+      "id": 14,
+      "cat": "comportamiento",
+      "name": "Strategy",
+      "problem": "Tienes múltiples algoritmos intercambiables para una tarea y quieres seleccionar el más adecuado en tiempo de ejecución.",
+      "desc": "Define una familia de algoritmos, encapsula cada uno en una clase y los hace intercambiables. Permite cambiar el algoritmo utilizado por un objeto sin alterar el código que lo usa."
+    },
+    {
+      "id": 15,
+      "cat": "comportamiento",
+      "name": "Command",
+      "problem": "Necesitas parametrizar acciones, soportar deshacer/rehacer, encolar operaciones o implementar transacciones.",
+      "desc": "Encapsula una solicitud como un objeto, permitiendo parametrizar clientes con diferentes solicitudes, encolarlas, registrarlas y soportar operaciones reversibles. Separa quien invoca la acción de quien la ejecuta."
+    },
+    {
+      "id": 16,
+      "cat": "comportamiento",
+      "name": "Iterator",
+      "problem": "Necesitas recorrer elementos de una colección sin exponer su representación interna (lista, árbol, grafo, etc.).",
+      "desc": "Proporciona una forma de acceder secuencialmente a los elementos de un objeto agregado sin exponer su representación subyacente. Estandariza el recorrido de distintos tipos de colecciones."
+    },
+    {
+      "id": 17,
+      "cat": "comportamiento",
+      "name": "Template Method",
+      "problem": "Varios algoritmos comparten la misma estructura general pero difieren en algunos pasos específicos.",
+      "desc": "Define el esqueleto de un algoritmo en una clase base, delegando algunos pasos a las subclases. Permite redefinir ciertos pasos sin cambiar la estructura del algoritmo. Principio de Hollywood: \"no nos llames, nosotros te llamamos\"."
+    },
+    {
+      "id": 18,
+      "cat": "comportamiento",
+      "name": "State",
+      "problem": "Un objeto cambia su comportamiento drásticamente según su estado interno, y el código lleno de condicionales es difícil de mantener.",
+      "desc": "Permite a un objeto alterar su comportamiento cuando su estado interno cambia. El objeto parecerá cambiar de clase. Cada estado se encapsula en una clase propia, eliminando condicionales complejos."
+    },
+    {
+      "id": 19,
+      "cat": "comportamiento",
+      "name": "Chain of Responsibility",
+      "problem": "Múltiples objetos pueden manejar una solicitud pero no sabes de antemano cuál lo hará, o quieres desacoplar emisor y receptor.",
+      "desc": "Permite pasar solicitudes a lo largo de una cadena de manejadores. Al recibir una solicitud, cada manejador decide si la procesa o la pasa al siguiente. Usado en middleware, filtros y validaciones encadenadas."
+    },
+    {
+      "id": 20,
+      "cat": "comportamiento",
+      "name": "Mediator",
+      "problem": "Muchos objetos se comunican entre sí de forma directa, creando un acoplamiento caótico difícil de mantener.",
+      "desc": "Define un objeto que encapsula la forma en que interactúan un conjunto de objetos. Reduce las dependencias directas entre componentes al centralizar la comunicación en un mediador."
+    },
+    {
+      "id": 21,
+      "cat": "comportamiento",
+      "name": "Visitor",
+      "problem": "Necesitas añadir operaciones a una jerarquía de clases sin modificarlas, especialmente cuando las operaciones varían independientemente de la estructura.",
+      "desc": "Permite separar algoritmos de los objetos sobre los que operan. Un visitante recorre los elementos de una estructura y ejecuta operaciones sin modificar esos elementos."
+    },
+    {
+      "id": 22,
+      "cat": "comportamiento",
+      "name": "Memento",
+      "problem": "Necesitas guardar y restaurar el estado anterior de un objeto sin revelar los detalles de su implementación.",
+      "desc": "Captura y externaliza el estado interno de un objeto para poder restaurarlo posteriormente, sin violar el encapsulamiento. Fundamento de las funcionalidades deshacer/rehacer."
+    },
+    {
+      "id": 23,
+      "cat": "comportamiento",
+      "name": "Interpreter",
+      "problem": "Necesitas interpretar sentencias de un lenguaje específico o expresiones con una gramática bien definida.",
+      "desc": "Define una representación gramatical para un lenguaje y proporciona un intérprete para tratar dicha gramática. Útil para lenguajes de consulta, expresiones regulares o calculadoras."
+    }
+  ]
+}
