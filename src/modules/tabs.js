@@ -1,11 +1,16 @@
 // modules/tabs.js
 // Responsabilidad: gestionar el estado activo de las pestañas.
 
-let activeTab = 'prog';
+const tabState = (() => {
+  let active = 'prog';
+  return {
+    get() { return active; },
+    set(val) { active = val; }
+  };
+})();
 
-/** Activa la pestaña indicada y muestra su sección correspondiente. */
 export function switchTab(type) {
-  activeTab = type;
+  tabState.set(type);
 
   document.querySelectorAll('.tab').forEach(t => {
     t.classList.toggle('active', t.dataset.tab === type);
@@ -16,7 +21,6 @@ export function switchTab(type) {
   });
 }
 
-/** Devuelve la pestaña actualmente activa. */
 export function getActiveTab() {
-  return activeTab;
+  return document.querySelector('.tab.active')?.dataset.tab || 'prog';
 }
