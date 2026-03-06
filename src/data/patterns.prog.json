@@ -6,7 +6,8 @@
     { "value": "all",            "label": "Todos" },
     { "value": "creacional",     "label": "Creacionales" },
     { "value": "estructural",    "label": "Estructurales" },
-    { "value": "comportamiento", "label": "Comportamiento" }
+    { "value": "comportamiento", "label": "Comportamiento" },
+    { "value": "arquitectura",   "label": "Arquitectura" }
   ],
   "items": [
     {
@@ -169,6 +170,62 @@
       "name": "Interpreter",
       "problem": "Necesitas interpretar sentencias de un lenguaje específico o expresiones con una gramática bien definida.",
       "desc": "Define una representación gramatical para un lenguaje y proporciona un intérprete para tratar dicha gramática. Útil para lenguajes de consulta, expresiones regulares o calculadoras."
+    },
+    {
+      "id": 24,
+      "cat": "arquitectura",
+      "name": "Repository",
+      "problem": "Necesitas abstraer el acceso a datos para poder cambiar la fuente de datos (BD, API, archivo) sin modificar la lógica de negocio.",
+      "desc": "Actúa como una colección en memoria de objetos de dominio, ocultando los detalles de persistencia. Desacopla la capa de dominio de la tecnología de almacenamiento subyacente, facilitando el testing y el cambio de fuente de datos."
+    },
+    {
+      "id": 25,
+      "cat": "arquitectura",
+      "name": "Unit of Work",
+      "problem": "Necesitas mantener consistencia transaccional al modificar múltiples objetos relacionados, pero cada uno se guarda independientemente.",
+      "desc": "Mantiene una lista de objetos afectados por una transacción y coordina la escritura en la base de datos. Coordina cambios, inserciones y eliminaciones. Asegura atomicidad en operaciones complejas."
+    },
+    {
+      "id": 26,
+      "cat": "arquitectura",
+      "name": "Dependency Injection",
+      "problem": "Las clases dependen directamente de implementaciones concretas, haciendo difícil cambiar dependencias o hacer testing unitario.",
+      "desc": "Las dependencias se injectan desde fuera en lugar de ser creadas internamente por la clase. Permite invertir el control y crear componentes reutilizables y testables. Base de frameworks como Angular o Spring."
+    },
+    {
+      "id": 27,
+      "cat": "arquitectura",
+      "name": "CQRS",
+      "problem": "El mismo modelo se usa para leer y escribir datos, pero los patrones de acceso son muy diferentes en cada caso.",
+      "desc": "Separa el modelo de lectura del de escritura. El comando (escritura) y la consulta (lectura) tienen modelos independientes, optimizando cada lado para su propósito específico. Mejora rendimiento y escalabilidad."
+    },
+    {
+      "id": 28,
+      "cat": "arquitectura",
+      "name": "Event Sourcing",
+      "problem": "Necesitas mantener un historial completo de cambios en el sistema para auditoría, debugging o reproducir estados anteriores.",
+      "desc": "En lugar de guardar el estado actual, se guardan todos los eventos que lo modificaron. El estado se reconstruye aplicando todos los eventos en orden. Permite reconstruir cualquier estado pasado y ofrece auditoría completa."
+    },
+    {
+      "id": 29,
+      "cat": "arquitectura",
+      "name": "Service Layer",
+      "problem": "La lógica de negocio está dispersa en controladores o repositorios, dificultando el mantenimiento y la reutilización.",
+      "desc": "Introduce una capa de servicios que contiene la lógica de negocio, orquestando operaciones y coordinando repositorios. Separa el 'qué' (negocio) del 'cómo' (persistencia), proporcionando un punto de entrada claro."
+    },
+    {
+      "id": 30,
+      "cat": "arquitectura",
+      "name": "Active Record",
+      "problem": "Necesitas que los objetos representen tanto los datos como el comportamiento de persistencia de forma directa.",
+      "desc": "Un objeto que encapsula tanto los datos como el comportamiento de acceso a la base de datos. El objeto conoce la tabla, las operaciones CRUD y representa una fila en la base de datos. Usado en Rails o Laravel."
+    },
+    {
+      "id": 31,
+      "cat": "arquitectura",
+      "name": "Data Mapper",
+      "problem": "Los objetos del dominio están contaminados con lógica de base de datos, violando el principio de responsabilidad única.",
+      "desc": "Una capa que mapea bidireccionalmente entre objetos del dominio y tablas de la base de datos. Mantiene los objetos limpios de lógica de persistencia, siendo el mapper el único responsable de esa transformación."
     }
   ]
 }

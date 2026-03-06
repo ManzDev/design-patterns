@@ -1,4 +1,5 @@
 import './components/CardItem.js';
+import './components/SiteLogo.js';
 
 import progData from './data/patterns.prog.json' with { type: 'json' };
 import uiData from './data/patterns.ui.json' with { type: 'json' };

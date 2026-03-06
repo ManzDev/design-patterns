@@ -13,7 +13,7 @@ export function buildCard(item, type, index) {
       description="${item.desc}"
       type="${type}"
       data-cat="${item.cat}"
-      style="animation-delay:${delay}s; view-transition-name: card"
+      style="animation-delay:${delay}s;"
     ></card-item>`;
 }
 
@@ -55,6 +55,11 @@ export function renderHeader(sections) {
         <span class="dot" style="background:var(--${type})"></span>
         <span>${s.items.length} ${s.title}</span>
       </div>`).join(''));
+
+  const progCount = document.getElementById('prog-count');
+  const uiCount = document.getElementById('ui-count');
+  if (progCount) progCount.textContent = sections.prog.items.length;
+  if (uiCount) uiCount.textContent = sections.ui.items.length;
 }
 
 /** Renderiza las pestañas de navegación. */

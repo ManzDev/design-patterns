@@ -5,6 +5,7 @@
   "filters": [
     { "value": "all",               "label": "Todos" },
     { "value": "navegacion",        "label": "Navegación" },
+    { "value": "layout",            "label": "Layout" },
     { "value": "contenido",         "label": "Contenido" },
     { "value": "formularios",       "label": "Formularios" },
     { "value": "retroalimentacion", "label": "Retroalimentación" }
@@ -47,94 +48,178 @@
     },
     {
       "id": 6,
+      "cat": "navegacion",
+      "name": "Mega Menu",
+      "problem": "Un sitio con muchas categorías y subcategorías requiere navegación profunda que no cabe en un menú simple.",
+      "desc": "Menú desplegable de gran tamaño que muestra múltiples niveles de categorías con imágenes, descripciones o enlaces directos. Común en e-commerce y sitios con catálogos extensos. Debe ser keyboard-navegable."
+    },
+    {
+      "id": 7,
+      "cat": "navegacion",
+      "name": "Side Navigation",
+      "problem": "Una aplicación con muchas secciones necesita navegación siempre visible sin consumir espacio horizontal valioso.",
+      "desc": "Barra de navegación vertical fija en un lado de la pantalla. Ideal para dashboards y aplicaciones web donde el espacio vertical es más abundante y la navegación debe estar siempre accesible."
+    },
+    {
+      "id": 8,
+      "cat": "layout",
+      "name": "Hero Section",
+      "problem": "La primera impresión de una página debe comunicar el valor principal y guiar al usuario hacia la acción principal.",
+      "desc": "Área prominente en la parte superior de la página con imagen llamativa, titular descriptivo, subtítulo y llamada a la acción. Crea impacto visual immediato y establece el tono del sitio."
+    },
+    {
+      "id": 9,
+      "cat": "layout",
+      "name": "Grid System",
+      "problem": "El contenido se muestra de forma desorganizada y no aprovecha el espacio disponible de manera predecible.",
+      "desc": "Sistema de columnas y filas que organiza el contenido de forma consistente y predecible. Establece gutters, márgenes y alineaciones que permiten diseñar interfaces responsive harmonious."
+    },
+    {
+      "id": 10,
+      "cat": "layout",
+      "name": "Split Screen",
+      "problem": "Necesitas mostrar dos tipos de contenido relacionados (ej. texto + imagen) de forma equilibrada y visual.",
+      "desc": "Diseño que divide la pantalla en dos mitades (vertical u horizontal) para contenido complementario. Una mitad muestra texto descriptivo y la otra contenido visual. Equilibra información y mantiene énfasis en ambos elementos."
+    },
+    {
+      "id": 11,
       "cat": "contenido",
       "name": "Card Pattern",
       "problem": "Necesitas presentar múltiples elementos de información de forma escaneable, ordenada y visualmente consistente.",
       "desc": "Agrupa información relacionada (imagen, título, descripción, acción) en contenedores rectangulares uniformes. Facilita la comparación entre elementos y se adapta a distintos tamaños de pantalla mediante rejillas responsivas."
     },
     {
-      "id": 7,
+      "id": 12,
       "cat": "contenido",
       "name": "Accordion",
       "problem": "Hay demasiado contenido para mostrarlo todo a la vez y sólo una parte es relevante para cada usuario.",
       "desc": "Organiza el contenido en secciones colapsables que el usuario expande individualmente. Reduce el desplazamiento y el ruido visual, dejando que el usuario descubra el detalle que le interesa bajo demanda. Común en FAQs y configuraciones."
     },
     {
-      "id": 8,
+      "id": 13,
       "cat": "contenido",
       "name": "Carousel / Slider",
       "problem": "Hay múltiples elementos de contenido importante que no caben simultáneamente en el espacio horizontal disponible.",
       "desc": "Permite navegar horizontalmente entre elementos dentro de un contenedor de ancho fijo. Útil para galerías de imágenes, testimonios o destacados. Requiere indicadores visuales claros de posición y controles accesibles."
     },
     {
-      "id": 9,
+      "id": 14,
       "cat": "contenido",
       "name": "Progressive Disclosure",
       "problem": "Mostrar toda la información disponible abruma al usuario novato y dificulta encontrar lo esencial.",
       "desc": "Presenta inicialmente sólo la información esencial y revela detalles adicionales progresivamente según la interacción del usuario. Reduce la carga cognitiva inicial y guía al usuario a través de flujos complejos."
     },
     {
-      "id": 10,
+      "id": 15,
       "cat": "contenido",
       "name": "Empty State",
       "problem": "Una sección sin datos o resultados queda en blanco, dejando al usuario confundido sobre qué hacer a continuación.",
       "desc": "Diseña intencionalmente el estado vacío con ilustraciones, mensajes explicativos y acciones sugeridas. Convierte una pantalla potencialmente frustrante en una oportunidad para guiar e incentivar al usuario."
     },
     {
-      "id": 11,
+      "id": 16,
       "cat": "contenido",
       "name": "Skeleton Screen",
       "problem": "Las pantallas en blanco durante la carga generan ansiedad y la percepción de que el sistema está roto o es lento.",
       "desc": "Muestra marcadores de posición con la forma aproximada del contenido real mientras se carga. Reduce la percepción del tiempo de espera al dar al usuario una vista previa de la estructura que aparecerá."
     },
     {
-      "id": 12,
+      "id": 17,
+      "cat": "contenido",
+      "name": "Pricing Table",
+      "problem": "El usuario necesita comparar planes o opciones de precio de forma clara para tomar una decisión informada.",
+      "desc": "Diseño que muestra diferentes niveles de planes (ej. básico, pro, enterprise) en columnas paralelas. Resalta visualmente el plan recomendado, compara características con checkmarks, y muestra precios de forma prominente."
+    },
+    {
+      "id": 18,
+      "cat": "contenido",
+      "name": "Testimonial",
+      "problem": "Los usuarios potenciales necesitan pruebas sociales para confiar en un producto o servicio.",
+      "desc": "Bloque que muestra citas de clientes satisfechos, ratings o reviews. Incluye foto del cliente, nombre, empresa y su testimonio. Aumenta la credibilidad y persuasión del producto o servicio."
+    },
+    {
+      "id": 19,
+      "cat": "contenido",
+      "name": "Feature List",
+      "problem": "Necesitas comunicar las características o beneficios de un producto de forma escaneable y memorable.",
+      "desc": "Lista estructurada de características con íconos, títulos descriptivos y texto breve. Organizada en grid o lista, permite al usuario escanear rápidamente lo que ofrece el producto. Común en landing pages y páginas de producto."
+    },
+    {
+      "id": 20,
       "cat": "formularios",
       "name": "Inline Validation",
       "problem": "El usuario completa formularios largos sólo para descubrir errores al enviarlos, frustrándose al tener que regresar a corregir campos.",
       "desc": "Valida cada campo en tiempo real conforme el usuario lo completa, mostrando mensajes de error o confirmación inmediatos. Reduce errores de envío y mejora la tasa de completitud de formularios."
     },
     {
-      "id": 13,
+      "id": 21,
       "cat": "formularios",
       "name": "Wizard / Multi-step Form",
       "problem": "Un formulario con muchos campos en una sola pantalla resulta intimidante y reduce las tasas de completitud.",
       "desc": "Divide un proceso complejo en pasos secuenciales con indicadores de progreso. Cada paso recopila sólo la información necesaria en ese momento, haciendo la tarea más manejable y transparente para el usuario."
     },
     {
-      "id": 14,
+      "id": 22,
       "cat": "formularios",
       "name": "Autocomplete / Typeahead",
       "problem": "Escribir términos de búsqueda o datos específicos es lento, propenso a errores ortográficos y frustrante cuando las opciones son limitadas.",
       "desc": "Muestra sugerencias dinámicas mientras el usuario escribe, basadas en las opciones disponibles o búsquedas previas. Acelera la entrada de datos, reduce errores y guía hacia resultados válidos."
     },
     {
-      "id": 15,
+      "id": 23,
+      "cat": "formularios",
+      "name": "Floating Labels",
+      "problem": "Las etiquetas de formulario ocupan mucho espacio cuando los campos tienen valores, y el usuario no sabe qué campo está completando.",
+      "desc": "La etiqueta se convierte en placeholder y se mueve (flota) hacia arriba del campo cuando este tiene contenido o recibe foco. Ahorra espacio, mantiene contexto y mejora la experiencia en formularios compactos."
+    },
+    {
+      "id": 24,
+      "cat": "formularios",
+      "name": "Search Filters",
+      "problem": "El usuario necesita refinar resultados de búsqueda por múltiples criterios sin perder la visibilidad de los resultados.",
+      "desc": "Panel lateral o desplegable con opciones de filtrado (checkboxes, rangos, selectores). Los filtros se aplican immediatamente o tras confirmación. Muestra el número de resultados y permite limpiar filtros fácilmente."
+    },
+    {
+      "id": 25,
       "cat": "retroalimentacion",
       "name": "Toast / Snackbar",
       "problem": "El sistema necesita confirmar que una acción fue completada sin interrumpir el flujo de trabajo del usuario con un diálogo bloqueante.",
       "desc": "Muestra notificaciones breves y temporales que aparecen en el borde de la pantalla, informan al usuario y desaparecen automáticamente. No requiere interacción y no interrumpe la tarea en curso."
     },
     {
-      "id": 16,
+      "id": 26,
       "cat": "retroalimentacion",
       "name": "Modal / Dialog",
       "problem": "Una acción crítica requiere confirmación explícita del usuario, o se necesita mostrar información secundaria sin perder el contexto actual.",
       "desc": "Una capa que aparece sobre el contenido principal bloqueando la interacción con el resto de la página hasta que el usuario responde. Usado para confirmaciones destructivas, formularios rápidos o detalles adicionales."
     },
     {
-      "id": 17,
+      "id": 27,
       "cat": "retroalimentacion",
       "name": "Progress Indicator",
       "problem": "El usuario no sabe si el sistema está trabajando, si la operación tardará mucho, o si algo ha fallado durante procesos largos.",
       "desc": "Comunica visualmente el estado y avance de una operación mediante barras de progreso, spinners, porcentajes o pasos completados. Gestiona las expectativas del usuario y reduce la ansiedad durante esperas."
     },
     {
-      "id": 18,
+      "id": 28,
       "cat": "retroalimentacion",
       "name": "Tooltip",
       "problem": "Iconos o controles no son suficientemente claros por sí solos, pero añadir etiquetas permanentes recargaría la interfaz.",
       "desc": "Muestra texto descriptivo breve cuando el usuario mantiene el cursor sobre un elemento. Proporciona contexto adicional bajo demanda sin ocupar espacio permanente en la interfaz. Requiere soporte para dispositivos táctiles como alternativa."
+    },
+    {
+      "id": 29,
+      "cat": "retroalimentacion",
+      "name": "Loading State",
+      "problem": "Las acciones del usuario no dan feedback inmediato, generando incertidumbre sobre si el sistema respondió.",
+      "desc": "Feedback visual durante operaciones asíncronas: spinners, skeletons, barras de progreso o mensajes. Indica que el sistema está trabajando y previene acciones duplicadas. La ubicación debe ser donde ocurre la acción."
+    },
+    {
+      "id": 30,
+      "cat": "retroalimentacion",
+      "name": "Error Message",
+      "problem": "Los mensajes de error son técnicos, genéricos o no indican claramente cómo resolver el problema.",
+      "desc": "Mensajes claros en lenguaje natural que indican qué salió mal y cómo resolverlo. Se muestran cerca del elemento afectado, usan color y íconos distintivos, y no acusan al usuario. Considera traducir el error a acciones concretas."
     }
   ]
 }
