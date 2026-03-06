@@ -1,0 +1,68 @@
+.sitelogo {
+  filter: drop-shadow(2px 2px 1px #000a);
+  justify-self: center;
+  align-items: center;
+  gap: 6px;
+  width: 275px;
+  max-height: 100px;
+  line-height: 180%;
+  text-decoration: none;
+  display: inline-flex;
+
+  @media (width <= 768px) {
+    width: 100px;
+    translate: 0 2rem;
+  }
+
+  svg {
+    z-index: 5;
+    max-width: 80px;
+    height: auto;
+    transition: transform .5s;
+    transform: scale(0);
+  }
+
+  &:hover svg {
+    transform: scale(1);
+  }
+
+  &:hover .manzdev {
+    transform: translate(-10px, -10px) scale(0.1);
+  }
+
+  &:hover .sitelogo-text {
+    transform: scale(1) rotate(-3deg);
+  }
+
+  .manzdev {
+    z-index: 1;
+    width: 100px;
+    transition: transform .25s;
+    position: absolute;
+    transform: translate(-10px, -10px);
+  }
+
+  .sitelogo-text {
+    color: #fff;
+    text-shadow: 0 0 15px var(--theme-color);
+    flex-direction: column;
+    font-family: Jost, sans-serif;
+    display: flex;
+
+    @media (width <= 768px) {
+      display: none;
+    }
+
+    .text {
+      border-bottom: 1px solid #fff;
+      font-size: 2rem;
+      font-weight: 650;
+    }
+
+    .subtext {
+      color: color-mix(in oklch, var(--theme-color) 60%, #fff);
+      font-size: 1.3rem;
+      font-weight: 450;
+    }
+  }
+}

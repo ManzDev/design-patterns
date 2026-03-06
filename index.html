@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patrones de Diseño</title>
+  <script>
+    document.documentElement.style.visibility = 'hidden';
+  </script>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <p class="header-label">// Referencia de Patrones</p>
+      <h1>Patrones de<br><em>Diseño</em> & UI</h1>
+      <div class="header-meta" id="header-meta"></div>
+    </div>
+    <site-logo></site-logo>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main id="main"></main>
+
+  <footer>
+    <p>// <span id="prog-count">31</span> patrones de programación · <span id="ui-count">30</span> patrones de UI</p>
+    <p>GoF Design Patterns + UI/UX Pattern Library</p>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+
+</body>
+
+</html>
